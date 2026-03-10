@@ -1,0 +1,45 @@
+# Space Shooter AI Agent Rules
+
+## Project Context
+You are working on "Space Shooter", an HTML5 Canvas-based 2D arcade shooter built with Vanilla JavaScript, HTML, and CSS. The game is a modern take on the classic Asteroids arcade game with a neon, deep-space visual aesthetic.
+
+## Tech Stack
+- **Core:** Vanilla JavaScript (ES6+), HTML5 Canvas. No external JS libraries or bundlers (unless explicitly added later).
+- **Styling:** CSS3 (Vanilla). Do not use TailwindCSS or component libraries.
+- **Environment:** Web Browser (Desktop).
+
+## Code Architecture & Philosophy
+- **Modular JavaScript:** Use ES6 modules (import/export) if serving via a dev server, or structure the code in distinct files linked in `index.html`.
+- **Object-Oriented Design:** Use ES6 Classes for all game entities (`Entity`, `Player`, `Asteroid`, `Bullet`, `Enemy`, `Particle`, `PowerUp`).
+- **Separation of Concerns:** 
+  - `game.js`: Core game loop (60 FPS `requestAnimationFrame`), state management.
+  - `entities.js`: Gameplay objects and logic.
+  - `physics/collision.js`: Mathematics and circle-based collision detection.
+  - `input.js`: Normalizing keyboard controls.
+  - `ui.js`: DOM manipulation, HUD rendering, and screen states (Start, Paused, GameOver).
+  - `particles.js`: Managing visual effects decoupled from main gameplay logic.
+- **Performance:** Pre-calculate values where possible. Minimize memory allocations in the main game loop (e.g., use object pools for particles and bullets if numbers get high, although simple arrays with garbage collection might suffice for MVP).
+- **No Dependencies:** Rely on the browser's Native API (Canvas API, LocalStorage).
+
+## Design & Aesthetics
+- **Theme:** Deep-space sci-fi, neon glows, high contrast.
+- **Color Palette:**
+  - Background: Deep space blue (`#0a0e27`)
+  - Accent 1: Neon cyan (`#00ffff`)
+  - Accent 2: Electric purple (`#bf00ff`)
+  - Warning/Enemy: Warning orange (`#ff6600`)
+- **Typography:** Orbitron or monospace for UI elements.
+- **Effects:** Use Canvas context properties (`shadowBlur`, `shadowColor`) for glowing neon effects. Implement particle trails for thrust and explosions.
+
+## Features & Mechanics
+- **Physics:** Newtonian model (velocity + acceleration) with screen wrapping and zero friction.
+- **Progression:** Asteroids split on impact (Large -> Medium -> Small). Difficulty scales by level (spawn rates/speeds).
+- **Input:** Handle Desktop (Arrow keys, WASD, Spacebar, P).
+
+## Development Rules
+1. **Never use generic placeholders.** fully implement requested logic.
+2. **Pathing:** All project files live in `c:/Projects/EDJE/2026-shooter-game`. Use relative paths for local imports.
+3. **Commenting:** Comment complex math (like geometry, rotation, collision resolution) to explain the *why*, not just the *what*.
+4. **Testing:** Keep functions pure where possible to allow for easier manual browser smoke-testing (or later unit testing).
+
+Follow these rules for all code generation, refactoring, and debugging tasks within this repository.

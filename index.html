@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Space Shooter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- The Main Game Canvas -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Heads-Up Display -->
+        <div id="hud" class="hidden">
+            <div class="hud-top-left">
+                <div id="score-display">SCORE: <span id="score-val">0</span></div>
+                <div id="lives-display">LIVES: <span id="lives-val">3</span></div>
+            </div>
+            <div class="hud-top-center">
+                <div id="level-display">LEVEL: <span id="level-val">1</span></div>
+            </div>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="overlay">
+            <h1 class="neon-title">SPACE SHOOTER</h1>
+            <p class="company-name">Leading EDJE, Inc.</p>
+            <p class="high-score">HIGH SCORE: <span id="start-high-score">0</span></p>
+            <p class="blink">Press SPACE to Start</p>
+            <div class="controls">
+                <p>Arrow Keys / WASD - Move & Rotate</p>
+                <p>Spacebar - Shoot</p>
+                <p>P - Pause</p>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="pause-screen" class="overlay hidden">
+            <h1 class="neon-text">PAUSED</h1>
+            <p class="blink">Press P to Resume</p>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="overlay hidden">
+            <h1 class="neon-warning">GAME OVER</h1>
+            <p class="company-name">Leading EDJE, Inc.</p>
+            <p>FINAL SCORE: <span id="end-score">0</span></p>
+            <p class="high-score">HIGH SCORE: <span id="end-high-score">0</span></p>
+            <p class="blink">Press SPACE to Play Again</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="utils.js"></script>
+    <script src="input.js"></script>
+    <script src="ui.js"></script>
+    <script src="collision.js"></script>
+    <script src="entities.js"></script>
+    <script src="particles.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
