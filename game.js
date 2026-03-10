@@ -123,6 +123,11 @@ class Game {
             UI.hideAllScreens();
         }
 
+        if ((this.state === 'playing' || this.state === 'paused') && Input.pressedThisFrame.end) {
+            this.gameOver();
+            return;
+        }
+
         if (this.state !== 'playing') return;
 
         // == UPDATE ENTITIES ==

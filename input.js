@@ -9,13 +9,15 @@ const Input = {
         left: false,
         right: false,
         shoot: false,
-        pause: false
+        pause: false,
+        end: false
     },
     
     // Store keys pressed this single frame (to handle single triggers like pausing)
     pressedThisFrame: {
         shoot: false,
-        pause: false
+        pause: false,
+        end: false
     },
 
     init() {
@@ -27,6 +29,7 @@ const Input = {
         // Reset single-frame triggers at the end of each frame
         this.pressedThisFrame.shoot = false;
         this.pressedThisFrame.pause = false;
+        this.pressedThisFrame.end = false;
     },
 
     handleKey(e, isDown) {
@@ -61,6 +64,13 @@ const Input = {
                 this.pressedThisFrame.pause = true;
             }
             this.keys.pause = isDown;
+        }
+        // ESC - End
+        if (key === 'escape') {
+            if (isDown && !this.keys.end) {
+                this.pressedThisFrame.end = true;
+            }
+            this.keys.end = isDown;
         }
     }
 };
