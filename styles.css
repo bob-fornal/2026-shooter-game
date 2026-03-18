@@ -152,3 +152,28 @@ p {
     left: 50%;
     transform: translateX(-50%);
 }
+
+/* Character Selection */
+.character-selection {
+    margin: 20px 0;
+    font-size: 1.2rem;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 5px var(--neon-cyan);
+}
+
+.character-selection p {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.character-selection label {
+    margin: 0 15px;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.character-selection input[type="radio"] {
+    cursor: pointer;
+    margin-right: 5px;
+    accent-color: var(--electric-purple);
+}

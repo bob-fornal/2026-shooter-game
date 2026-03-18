@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Space Shooter</title>
+    <title>Rowboat / Unicorn</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -25,14 +25,26 @@
 
         <!-- Start Screen -->
         <div id="start-screen" class="overlay">
-            <h1 class="neon-title">SPACE SHOOTER</h1>
             <p class="company-name">Leading EDJE, Inc.</p>
+            <h1 class="neon-title">Rowboat / Unicorn</h1>
             <p class="high-score">HIGH SCORE: <span id="start-high-score">0</span></p>
+            
+            <div id="character-selection" class="character-selection">
+                <p>Select Character:</p>
+                <label>
+                    <input type="radio" name="charSelect" value="rowboat" checked> Rowboat
+                </label>
+                <label>
+                    <input type="radio" name="charSelect" value="unicorn"> Unicorn
+                </label>
+            </div>
+
             <p class="blink">Press SPACE to Start</p>
             <div class="controls">
                 <p>Arrow Keys / WASD - Move & Rotate</p>
                 <p>Spacebar - Shoot</p>
                 <p>P - Pause</p>
+                <p>ESC - End Game</p>
             </div>
         </div>
 
@@ -44,10 +56,22 @@
 
         <!-- Game Over Screen -->
         <div id="game-over-screen" class="overlay hidden">
-            <h1 class="neon-warning">GAME OVER</h1>
             <p class="company-name">Leading EDJE, Inc.</p>
+            <h1 class="neon-title">Rowboat / Unicorn</h1>
+            <h1 class="neon-warning">GAME OVER</h1>
             <p>FINAL SCORE: <span id="end-score">0</span></p>
             <p class="high-score">HIGH SCORE: <span id="end-high-score">0</span></p>
+            
+            <div id="end-character-selection" class="character-selection">
+                <p>Change Character?</p>
+                <label>
+                    <input type="radio" name="endCharSelect" value="rowboat" checked> Rowboat
+                </label>
+                <label>
+                    <input type="radio" name="endCharSelect" value="unicorn"> Unicorn
+                </label>
+            </div>
+
             <p class="blink">Press SPACE to Play Again</p>
         </div>
     </div>

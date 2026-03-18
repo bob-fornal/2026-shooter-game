@@ -39,8 +39,9 @@ class Entity {
 }
 
 class Player extends Entity {
-    constructor(x, y) {
-        super(x, y, 0, 0, 15, '#8b4513'); // Brown rowboat
+    constructor(x, y, type = 'rowboat') {
+        super(x, y, 0, 0, 15, type === 'rowboat' ? '#8b4513' : '#ffffff'); // Brown for rowboat, White for unicorn
+        this.type = type;
         this.acceleration = 0.15;
         this.rotationSpeed = 0.1;
         this.friction = 0; // Space has no friction
@@ -55,9 +56,9 @@ class Player extends Entity {
         this.activePowerUp = null; // 0: Shield, 1: Rapid Fire, 2: Multi-shot
         this.powerUpTimer = 0;
 
-        // Rowboat animation states
-        this.oarAngle = 0;
-        this.oarDirection = 1; // 1 for sweeping back, -1 for returning
+        // Animation states (used for rowboat oars or unicorn legs)
+        this.animAngle = 0;
+        this.animDirection = 1; // 1 for sweeping back, -1 for returning
     }
 
     update() {
@@ -75,13 +76,13 @@ class Player extends Entity {
             this.vx += Math.cos(this.rotation) * this.acceleration;
             this.vy += Math.sin(this.rotation) * this.acceleration;
             
-            // Animate oars
-            this.oarAngle += 0.2 * this.oarDirection;
-            if (this.oarAngle > 1.2) this.oarDirection = -1;
-            if (this.oarAngle < -0.5) this.oarDirection = 1;
+            // Animate moving parts (oars or legs)
+            this.animAngle += 0.2 * this.animDirection;
+            if (this.animAngle > 1.2) this.animDirection = -1;
+            if (this.animAngle < -0.5) this.animDirection = 1;
         } else {
-            // Return oars to resting position
-            this.oarAngle *= 0.8;
+            // Return moving parts to resting position
+            this.animAngle *= 0.8;
         }
 
         // Always update velocity
@@ -107,6 +108,78 @@ class Player extends Entity {
         ctx.translate(this.x, this.y);
         ctx.rotate(this.rotation);
 
+        if (this.type === 'unicorn') {
+            this.drawUnicorn(ctx);
+        } else {
+            this.drawRowboat(ctx);
+        }
+
+        ctx.restore();
+    }
+
+    drawUnicorn(ctx) {
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = 2;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = this.color;
+
+        // Flicker if invulnerable
+        if (this.invulnerable > 0 || this.activePowerUp === 0) {
+            ctx.globalAlpha = (Math.floor(Date.now() / 100) % 2 === 0) ? 0.3 : 1;
+            if (this.activePowerUp === 0 && ctx.globalAlpha === 1) {
+                ctx.strokeStyle = '#fff';
+            }
+        }
+
+        ctx.beginPath();
+        // Body (Ellipse)
+        ctx.ellipse(-this.radius * 0.2, 0, this.radius * 1.2, this.radius * 0.6, 0, 0, Math.PI * 2);
+        // Head
+        ctx.moveTo(this.radius * 1.0, -this.radius * 0.4);
+        ctx.ellipse(this.radius * 1.2, 0, this.radius * 0.5, this.radius * 0.3, 0, 0, Math.PI * 2);
+
+        // Legs
+        // Front Left
+        ctx.moveTo(this.radius * 0.5, -this.radius * 0.5);
+        ctx.lineTo(this.radius * 0.5 + this.animAngle * 5, -this.radius * 1.2);
+        // Front Right
+        ctx.moveTo(this.radius * 0.5, this.radius * 0.5);
+        ctx.lineTo(this.radius * 0.5 - this.animAngle * 5, this.radius * 1.2);
+        // Back Left
+        ctx.moveTo(-this.radius * 0.8, -this.radius * 0.5);
+        ctx.lineTo(-this.radius * 0.8 - this.animAngle * 5, -this.radius * 1.2);
+        // Back Right
+        ctx.moveTo(-this.radius * 0.8, this.radius * 0.5);
+        ctx.lineTo(-this.radius * 0.8 + this.animAngle * 5, this.radius * 1.2);
+        
+        // Stroke body and legs (white)
+        ctx.stroke();
+
+        // Horn (Gold)
+        ctx.beginPath();
+        ctx.strokeStyle = '#ffd700'; // Gold
+        ctx.shadowColor = '#ffd700';
+        ctx.moveTo(this.radius * 1.7, 0);
+        ctx.lineTo(this.radius * 2.5, 0);
+        ctx.stroke();
+
+        // Mane/Tail (Cyan accents)
+        ctx.beginPath();
+        ctx.strokeStyle = '#00ffff'; 
+
+        ctx.shadowColor = '#00ffff';
+        // Tail
+        ctx.moveTo(-this.radius * 1.4, 0);
+        ctx.lineTo(-this.radius * 2.2, -this.radius * 0.4);
+        ctx.moveTo(-this.radius * 1.4, 0);
+        ctx.lineTo(-this.radius * 2.4, 0);
+        ctx.moveTo(-this.radius * 1.4, 0);
+        ctx.lineTo(-this.radius * 2.2, this.radius * 0.4);
+        
+        ctx.stroke();
+    }
+
+    drawRowboat(ctx) {
         // --- Draw Oars ---
         ctx.strokeStyle = '#ffcc00'; // Wooden oar color
         ctx.lineWidth = 2;
@@ -116,7 +189,7 @@ class Player extends Entity {
         // Left Oar
         ctx.save();
         ctx.translate(0, -this.radius * 0.4); // Mount point left
-        ctx.rotate(this.oarAngle + Math.PI / 4);
+        ctx.rotate(this.animAngle + Math.PI / 4);
         ctx.beginPath();
         ctx.moveTo(0, 0);
         ctx.lineTo(-this.radius * 1.5, -this.radius * 0.5); // Oar shaft
@@ -131,7 +204,7 @@ class Player extends Entity {
         // Right Oar
         ctx.save();
         ctx.translate(0, this.radius * 0.4); // Mount point right
-        ctx.rotate(-this.oarAngle - Math.PI / 4);
+        ctx.rotate(-this.animAngle - Math.PI / 4);
         ctx.beginPath();
         ctx.moveTo(0, 0);
         ctx.lineTo(-this.radius * 1.5, +this.radius * 0.5); // Oar shaft
@@ -173,6 +246,20 @@ class Player extends Entity {
         
         ctx.stroke();
 
+        // --- Draw Character ---
+        ctx.save();
+        // Draw character facing the bow (positive x)
+        // Body (shoulders)
+        ctx.beginPath();
+        ctx.ellipse(-2, 0, 4, 7, 0, 0, Math.PI * 2); // slightly behind center
+        ctx.fillStyle = '#4a90e2'; // Blue shirt
+        ctx.fill();
+        
+        // Head
+        ctx.beginPath();
+        ctx.arc(2, 0, 4, 0, Math.PI * 2); // ahead of body
+        ctx.fillStyle = '#ffcc99'; // Skin color
+        ctx.fill();
         ctx.restore();
     }
     
@@ -225,12 +312,26 @@ class Bullet extends Entity {
     draw(ctx) {
         ctx.save();
         ctx.translate(this.x, this.y);
+        
+        // Draw the main bullet body
         ctx.beginPath();
         ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = this.color;
-        ctx.shadowBlur = 8;
+        ctx.fillStyle = '#ffffff'; // White core for sparkly effect
+        ctx.shadowBlur = 12;
         ctx.shadowColor = this.color;
         ctx.fill();
+        
+        // Draw sparkles (a subtle four-point star effect on the bullet itself)
+        ctx.beginPath();
+        for (let i = 0; i < 4; i++) {
+            ctx.rotate(Math.PI / 2);
+            ctx.moveTo(0, 0);
+            ctx.lineTo(this.radius * 3, 0);
+        }
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
         ctx.restore();
     }
 }
