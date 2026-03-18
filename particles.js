@@ -83,6 +83,20 @@ class ParticleSystem {
         }
     }
 
+    // Sparkle trail for bullets
+    createSparkle(x, y, color) {
+        const angle = Utils.randomRange(0, Math.PI * 2);
+        const speed = Utils.randomRange(0.1, 0.5);
+        const vx = Math.cos(angle) * speed;
+        const vy = Math.sin(angle) * speed;
+        const radius = Utils.randomRange(0.5, 1.5);
+        const lifespan = Utils.randomInt(10, 25);
+        
+        // Mix color with white
+        const pColor = Math.random() > 0.5 ? color : '#ffffff';
+        this.particles.push(new Particle(x, y, vx, vy, radius, pColor, lifespan));
+    }
+
     // Engine thrust effect
     createThrust(x, y, rotation, playerVx, playerVy) {
         // Spawn slightly behind the ship

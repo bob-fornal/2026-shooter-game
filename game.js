@@ -58,6 +58,13 @@ class Game {
         this.level = 1;
         this.lives = 3;
         
+        // Ensure UI radios are synced immediately when game starts
+        const charType = UI.getSelectedCharacter();
+        document.querySelectorAll('input[name="charSelect"]').forEach(radio => {
+            radio.checked = (radio.value === charType);
+            localStorage.setItem('spaceShooterChar', charType);
+        });
+
         this.resetEntities();
         this.spawnAsteroids(4); // Start with 4 asteroids per PRD rules
         
@@ -67,7 +74,8 @@ class Game {
     }
 
     resetEntities() {
-        this.entities.player = new Player(this.canvas.width / 2, this.canvas.height / 2);
+        const charType = UI.getSelectedCharacter();
+        this.entities.player = new Player(this.canvas.width / 2, this.canvas.height / 2, charType);
         this.entities.asteroids = [];
         this.entities.bullets = [];
         this.entities.enemyBullets = [];
@@ -147,6 +155,11 @@ class Game {
         this.entities.bullets.forEach(b => {
             b.update();
             Utils.wrapCoordinates(b, this.canvas.width, this.canvas.height);
+            
+            // Add a sparkly trail effect for player bullets
+            if (Math.random() > 0.3) {
+                this.particleSystem.createSparkle(b.x, b.y, b.color);
+            }
         });
 
         this.entities.enemyBullets.forEach(b => {
@@ -375,7 +388,8 @@ class Game {
             this.gameOver();
         } else {
             // Respawn in center
-            this.entities.player = new Player(this.canvas.width / 2, this.canvas.height / 2);
+            const charType = UI.getSelectedCharacter();
+            this.entities.player = new Player(this.canvas.width / 2, this.canvas.height / 2, charType);
             // Will automatically have invulnerable frames = 120
         }
     }
@@ -390,6 +404,11 @@ class Game {
         this.entities.enemyBullets = [];
         this.entities.enemies = [];
         this.entities.powerUps = [];
+        this.particleSystem.particles = []; // Ensure particles are removed
+        
+        // Immediate clear to prevent visual hanging frame
+        this.ctx.fillStyle = '#0a0e27';
+        this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
         
         if (this.score > this.highScore) {
             this.highScore = this.score;
